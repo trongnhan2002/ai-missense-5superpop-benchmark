@@ -1,0 +1,22 @@
+# Large raw genomic & intermediate files (>100 MB)
+*.vcf
+*.vcf.gz
+*.tbi
+*.csi
+*.bcf
+*.parquet
+*.bw
+*.gtf.gz
+*.fa
+*.fai
+
+# Unpublished manuscripts & local scratch
+*.docx
+*.pdf
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
