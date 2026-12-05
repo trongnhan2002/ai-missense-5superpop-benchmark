@@ -1,5 +1,7 @@
 # Đánh giá tỷ lệ dương tính giả và độ đồng thuận của các mô hình học sâu AlphaMissense, ESM1b và REVEL trên các biến thể sai nghĩa lành tính phổ biến
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24865175.svg)](https://doi.org/10.5281/zenodo.24865175)
+
 ## 1. Tổng quan nghiên cứu
 
 Kho lưu trữ này cung cấp trọn bộ quy trình phân tích tin sinh học 6 bước (thực hiện trên Google Colab Pro / Python), các tệp mã kiểm chứng thống kê độc lập (Stata), dữ liệu nguồn xuất bản, hình ảnh và bảng kiểm kê mã băm toàn vẹn (`SHA-256`) phục vụ nghiên cứu đánh giá ba mô hình dự đoán tác động biến thể sai nghĩa: **`AlphaMissense`** (học sâu tích hợp cấu trúc protein), **`ESM1b`** (mô hình ngôn ngữ protein không giám sát) và **`REVEL`** (mô hình tổng hợp rừng ngẫu nhiên có giám sát).
@@ -110,11 +112,14 @@ Nếu bạn sử dụng quy trình, dữ liệu nguồn hoặc mã kiểm chứn
   title        = {Cross-Ancestry Evaluation of False-Positive Rates and Concordance of AlphaMissense, ESM1b, and REVEL on Common Benign (BA1) Missense Variants},
   year         = {2026},
   version      = {v1.0.0},
-  publisher    = {GitHub / Zenodo},
+  publisher    = {Zenodo},
   url          = {https://github.com/trongnhan2002/ai-missense-5superpop-benchmark},
-  doi          = {10.5281/zenodo.XXXXXXX}
+  doi          = {10.5281/zenodo.24865175}
 }
 ```
+
+* **DOI phiên bản `v1.0.0`:** [10.5281/zenodo.24865175](https://doi.org/10.5281/zenodo.24865175)
+* **DOI khái niệm (Concept DOI — luôn trỏ về phiên bản mới nhất):** [10.5281/zenodo.24865174](https://doi.org/10.5281/zenodo.24865174)
 
 ### Giấy phép sử dụng
 
