@@ -1,13 +1,13 @@
-# Đánh giá tỷ lệ dương tính giả và độ đồng thuận đa chủng tộc của AlphaMissense, ESM1b và REVEL trên các biến thể sai nghĩa lành tính phổ biến (`BA1`)
+# Đánh giá tỷ lệ dương tính giả và độ đồng thuận của các mô hình học sâu AlphaMissense, ESM1b và REVEL trên các biến thể sai nghĩa lành tính phổ biến
 
 ## 1. Tổng quan nghiên cứu
 
-Kho lưu trữ này cung cấp trọn bộ quy trình phân tích tin sinh học 6 bước (thực hiện trên Google Colab Pro / Python), các tệp mã kiểm chứng thống kê độc lập (Stata), dữ liệu nguồn xuất bản, hình ảnh độ phân giải cao và bảng kiểm kê mã băm toàn vẹn (`SHA-256`) phục vụ nghiên cứu đánh giá đa chủng tộc ba mô hình dự đoán tác động biến thể sai nghĩa: **`AlphaMissense`** (học sâu tích hợp cấu trúc protein), **`ESM1b`** (mô hình ngôn ngữ protein không giám sát) và **`REVEL`** (mô hình tổng hợp rừng ngẫu nhiên có giám sát).
+Kho lưu trữ này cung cấp trọn bộ quy trình phân tích tin sinh học 6 bước (thực hiện trên Google Colab Pro / Python), các tệp mã kiểm chứng thống kê độc lập (Stata), dữ liệu nguồn xuất bản, hình ảnh và bảng kiểm kê mã băm toàn vẹn (`SHA-256`) phục vụ nghiên cứu đánh giá ba mô hình dự đoán tác động biến thể sai nghĩa: **`AlphaMissense`** (học sâu tích hợp cấu trúc protein), **`ESM1b`** (mô hình ngôn ngữ protein không giám sát) và **`REVEL`** (mô hình tổng hợp rừng ngẫu nhiên có giám sát).
 
 ### Phạm vi dữ liệu và thiết kế quần thể
 
-* **Quần thể tham chiếu:** `2.504` cá thể không cùng huyết thống (sau khi loại bỏ `698` mẫu có quan hệ huyết thống từ bộ `3.202` mẫu giải trình tự toàn hệ gen độ phủ sâu 30x `GRCh38` của Dự án 1000 Hệ gen Người), phân tầng thành **5 siêu quần thể độc lập**:
-  * `AFR` ($N = 661$) | `AMR` ($N = 347$) | `EAS` ($N = 504$, bao gồm `99` cá thể người Kinh Việt Nam `KHV` không cùng huyết thống cùng với `CDX`, `CHB`, `CHS`, `JPT`) | `EUR` ($N = 503$) | `SAS` ($N = 489$).
+* **Quần thể tham chiếu:** `2.504` cá thể không cùng huyết thống (sau khi loại bỏ `698` mẫu có quan hệ huyết thống từ bộ `3.202` mẫu giải trình tự toàn hệ gen độ phủ sâu 30x `GRCh38` của Dự án 1000 Hệ gen Người), phân tầng thành **5 quần thể độc lập**:
+  * `AFR` ($N = 661$) | `AMR` ($N = 347$) | `EAS` ($N = 504$) | `EUR` ($N = 503$) | `SAS` ($N = 489$).
 * **Danh mục biến thể sai nghĩa (`MANE Select`):** `630.351` biến thể sai nghĩa đa hình duy nhất (`AC > 0`; tương ứng `879.611` lượt biến thể–siêu quần thể), trong đó `594.437` biến thể (`94,30%`) thuộc tập **`Complete-Case`** có đầy đủ điểm số của cả ba mô hình (`91,93%–92,63%` ở từng siêu quần thể).
 * **Tập chuẩn âm tính sinh học (`BA1`, $AF > 5\%$):** `33.363` biến thể sai nghĩa lành tính phổ biến duy nhất nằm trên `10.674` gen mã hóa protein (`102.812` lượt biến thể–siêu quần thể; `65,24%` [`21.765` biến thể] chưa từng xuất hiện trên ClinVar), được đánh giá song song trên ba lát cắt bổ trợ:
   1. **`BA1 Full-Set`** (`102.812` lượt): Toàn bộ biến thể có tần suất alen siêu quần thể $AF > 5\%$.
@@ -29,14 +29,14 @@ Kho lưu trữ này cung cấp trọn bộ quy trình phân tích tin sinh học
 ai-missense-5superpop-benchmark/
 ├── README.md                                                        # Tài liệu mô tả dự án & hướng dẫn tái lập
 ├── LICENSE                                                          # Giấy phép MIT License
-├── .gitignore                                                       # Loại trừ tệp VCF/Parquet (>100 MB) & bản thảo mật
+├── .gitignore                                                       # Loại trừ tệp VCF/Parquet
 ├── notebooks/
 │   └── AI_Missense_5Superpop_Pipeline_Cells1_42.ipynb               # Quy trình Python đầy đủ 6 bước trên Colab Pro (Cells 1–42)
 ├── stata/
 │   └── Run_All_Statistical_Tests.do                                 # Mã Stata kiểm chứng toàn bộ Chi-square, Fisher, ClinGen SVI, Spearman & Kappa
 ├── results/
-│   ├── Master_Final_Report_Alt1_5Superpop.xlsx                      # Báo cáo Excel tổng hợp 8 trang (Bảng 1–3, Phụ lục S1–S3)
-│   └── Step4_Data_CompleteCase_5Superpop.xlsx                       # Dữ liệu chi tiết tập Complete-Case 3 AI (594.437 biến thể, 5 siêu quần thể)
+│   ├── Master_Final_Report_Alt1_5Superpop.xlsx                      # Báo cáo Excel tổng hợp
+│   └── Step4_Data_CompleteCase_5Superpop.xlsx                       # Dữ liệu chi tiết tập Complete-Case 3 AI (594.437 biến thể, 5 quần thể)
 ├── figures/
 │   ├── Figure1_Workflow_BA1_5Superpop_600dpi.tiff                   # Hình xuất bản 1 (TIFF 600 DPI, nén LZW)
 │   └── Figure2_Concordance_UpSet_5Superpop_600dpi.tiff              # Hình xuất bản 2 (TIFF 600 DPI, nén LZW)
@@ -60,7 +60,7 @@ ai-missense-5superpop-benchmark/
 
 ## 5. Hướng dẫn tái lập quy trình
 
-### A. Quy trình Python (Bước 1–6, Cells 1–42)
+### A. Quy trình Python
 
 1. **Sao chép (clone) kho lưu trữ về máy:**
    ```bash
@@ -75,7 +75,7 @@ ai-missense-5superpop-benchmark/
 
 ### B. Kiểm chứng thống kê độc lập trên Stata
 
-Tệp mã độc lập `stata/Run_All_Statistical_Tests.do` (yêu cầu Stata 14 trở lên, không cần cài gói ngoài) kiểm chứng chéo toàn bộ kết quả thống kê từ Python:
+Tệp mã độc lập `stata/Run_All_Statistical_Tests.do` kiểm chứng chéo toàn bộ kết quả thống kê từ Python:
 
 * Cập nhật biến `global DATA_DIR` ở đầu tệp trỏ tới thư mục chứa các tệp Excel dữ liệu Bước 3–4 (`Step3_Data_Missense_Scored_Master.xlsx`, `Step4_Data_Common_Benign_BA1_5Superpop.xlsx`, `Step4_Data_CompleteCase_5Superpop.xlsx`) rồi chạy trong Stata Do-file Editor (`Ctrl + D`).
 * Tệp tự động thực hiện trọn bộ 4 phần kiểm định: **Chi-square toàn cục ($5 \times 2$) & Fisher khuyết điểm** (`BH-FDR`), **48 phép Fisher ngưỡng mặc định** (`Crude OR`, KTC 95% Woolf, Haldane–Anscombe $+0{,}5$, `BH-FDR`), **10 ngưỡng ClinGen SVI PP3 & 80 phép Fisher**, và **Fleiss' $\kappa$, Spearman $\rho$, Cohen's $\kappa$, phân bố 6 mẫu xung đột**, xuất 4 tệp Excel và nhật ký `.log` khớp trực tiếp với `results/Master_Final_Report_Alt1_5Superpop.xlsx`.
